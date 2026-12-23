@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | vectorize | svgify | prototype exists in the svgify repository |
 | blur / pixelate | blur | needs an engine that runs in Node |
-| mask | mask | not defined yet |
+| mask | mask | OCR and rules exist; needs validation in Node |
 
 Privacy note: the file is processed locally. What the agent host sends to its model is outside this server's control.
 
