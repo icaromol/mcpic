@@ -1,0 +1,35 @@
+{
+  "name": "mcpic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local MCP server for the mcpic image tools",
+  "license": "AGPL-3.0-or-later",
+  "repository": "github:icaromol/mcpic",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "mcpic": "dist/server.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "check": "biome check --error-on-warnings . && tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^24.0.0",
+    "tsdown": "^0.23.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

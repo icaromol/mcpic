@@ -1,0 +1,11 @@
+# Supply-chain settings. Dated caveat: minimumReleaseAge refuses any package version younger
+# than the window (10080 minutes = 7 days). If the lockfile already holds versions younger than
+# that, the install fails until the newest one ages out. Do not add an exception list.
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+strictDepBuilds: true
+blockExoticSubdeps: true
+
+# pnpm 12 fails the install when a dependency has a build script nobody reviewed. List it here
+# with true (allow) or false (deny) after reading what the script does. Empty means none run.
+allowBuilds: {}
