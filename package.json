@@ -8,7 +8,7 @@
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "bin": {
     "mcpic": "dist/server.mjs"
@@ -18,18 +18,19 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "check": "biome check --error-on-warnings . && tsc",
+    "check": "biome check --error-on-warnings . && tsc --build",
     "test": "vitest run"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "^2.5.0"
+    "@modelcontextprotocol/server": "2.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
-    "@modelcontextprotocol/client": "^2.5.0",
-    "@types/node": "^24.0.0",
-    "tsdown": "^0.23.0",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "@biomejs/biome": "2.6.11",
+    "@mcpic/config": "github:icaromol/mcpic-kit#1910e8a0695f56e4a6f92b61cc02f80a25252b85&path:/packages/config",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "26.6.12",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

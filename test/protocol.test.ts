@@ -6,6 +6,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it } from "vitest";
 import manifest from "../package.json" with { type: "json" };
 import { createServer } from "../src/create-server.ts";
+import type { ToolDefinition } from "../src/tool.ts";
 
 const server = fileURLToPath(new URL("../src/server.ts", import.meta.url));
 const guard = new URL("./no-network.mjs", import.meta.url).href;
@@ -47,19 +48,42 @@ describe("stdio server", () => {
 });
 
 describe("tool registration", () => {
-  it("lists a tool added at the registration point", async () => {
+  const probe: ToolDefinition = {
+    name: "probe_echo",
+    title: "Echo",
+    description: "Test tool",
+    inputSchema: {
+      type: "object",
+      properties: { text: { type: "string", description: "Text to echo." } },
+      required: ["text"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false },
+    run: async (args) => ({
+      content: [{ type: "text", text: String(args.text) }],
+    }),
+  };
+
+  it("maps a ToolDefinition to the SDK", async () => {
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-    await createServer([
-      (mcp) => {
-        mcp.registerTool("probe", { description: "Test tool" }, () => ({
-          content: [],
-        }));
-      },
-    ]).connect(serverSide);
+    await createServer([probe]).connect(serverSide);
     await client.connect(clientSide);
 
     const { tools } = await client.listTools();
+    const { run: _run, ...listed } = probe;
 
-    expect(tools.map((tool) => tool.name)).toEqual(["probe"]);
+    expect(tools).toEqual([listed]);
+    expect(
+      await client.callTool({
+        name: "probe_echo",
+        arguments: { text: "hi" },
+      }),
+    ).toMatchObject({ content: [{ type: "text", text: "hi" }] });
+    expect(
+      await client.callTool({
+        name: "probe_echo",
+        arguments: { text: "hi", extra: 1 },
+      }),
+    ).toMatchObject({ isError: true });
   });
 });

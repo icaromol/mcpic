@@ -1,6 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/server";
+import type { ToolDefinition } from "./tool.ts";
 
-export type RegisterTool = (server: McpServer) => void;
-
-// The registration point: add one entry per tool.
-export const tools: RegisterTool[] = [];
+// The registration point: add the `tools` of each engine package.
+export const tools: ToolDefinition[] = [];
