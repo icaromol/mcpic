@@ -16,4 +16,4 @@ allowBuilds:
   # prepare: husky (no-op without .git) and tsdown, which builds dist-core/.
   "@mcpic/blur@git+https://github.com/icaromol/mcpic-blur.git#7e0247c98e5b4b0c31887e90893a5919b6862e8e": true
   # prepare: husky (no-op without .git) and tsdown, which builds dist-core/.
-  "@mcpic/svgify@git+https://github.com/icaromol/mcpic-svgify.git#ccfa5821f583f91a4610735772555bc95fc1f05a": true
+  "@mcpic/svgify@git+https://github.com/icaromol/mcpic-svgify.git#9b97a2e397f2ddad977eb6e5db59bbb150d2f14c": true
