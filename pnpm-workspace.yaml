@@ -8,4 +8,6 @@ blockExoticSubdeps: true
 
 # pnpm 12 fails the install when a dependency has a build script nobody reviewed. List it here
 # with true (allow) or false (deny) after reading what the script does. Empty means none run.
-allowBuilds: {}
+allowBuilds:
+  # prepare: husky (no-op without .git) and tsdown, which builds dist-core/.
+  "@mcpic/svgify@git+https://github.com/icaromol/mcpic-svgify.git#ccfa5821f583f91a4610735772555bc95fc1f05a": true

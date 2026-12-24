@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@mcpic/svgify':
+        specifier: github:icaromol/mcpic-svgify#ccfa5821f583f91a4610735772555bc95fc1f05a
+        version: git+https://github.com/icaromol/mcpic-svgify.git#ccfa5821f583f91a4610735772555bc95fc1f05a
       '@modelcontextprotocol/server':
         specifier: 2.5.0
         version: 2.5.0
@@ -282,6 +285,16 @@ packages:
       '@playwright/test': 1.66.0
       tsdown: 0.23.10
       typescript: 7.0.2
+
+  '@mcpic/svgify@git+https://github.com/icaromol/mcpic-svgify.git#ccfa5821f583f91a4610735772555bc95fc1f05a':
+    resolution: {commit: ccfa5821f583f91a4610735772555bc95fc1f05a, repo: https://github.com/icaromol/mcpic-svgify.git, type: git}
+    version: 1.5.0
+    engines: {node: '>=26'}
+    peerDependencies:
+      react: ^19.3.1
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@modelcontextprotocol/client@2.5.0':
     resolution: {integrity: sha512-timRBD/kfCcYsLoo8IVonaNJmMx5HHBe74gpdCqShZwykkW9XyhUXbvO6M6Fq1KYrs3bOnJ8VKw36hji8lSscQ==}
@@ -1065,6 +1078,8 @@ snapshots:
       '@playwright/test': 1.66.0
       tsdown: 0.23.10(typescript@7.0.2)
       typescript: 7.0.2
+
+  '@mcpic/svgify@git+https://github.com/icaromol/mcpic-svgify.git#ccfa5821f583f91a4610735772555bc95fc1f05a': {}
 
   '@modelcontextprotocol/client@2.5.0':
     dependencies:

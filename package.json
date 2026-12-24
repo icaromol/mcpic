@@ -22,6 +22,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@mcpic/svgify": "github:icaromol/mcpic-svgify#ccfa5821f583f91a4610735772555bc95fc1f05a",
     "@modelcontextprotocol/server": "2.5.0"
   },
   "devDependencies": {
