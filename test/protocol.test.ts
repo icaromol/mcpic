@@ -75,6 +75,7 @@ describe("stdio server", () => {
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
       "svgify_trace",
       "blur_apply",
+      "mask_redact",
     ]);
 
     const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
@@ -123,6 +124,57 @@ describe("stdio server", () => {
     }
     expect(stderr).toBe("");
   });
+
+  it("masks a secret in a screenshot without repeating it", async () => {
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: ["--import", guard, server],
+      stderr: "pipe",
+    });
+    let stderr = "";
+    transport.stderr?.on("data", (chunk) => {
+      stderr += chunk;
+    });
+    await client.connect(transport);
+
+    // Built from parts so no scanner takes it for a real key.
+    const key = `AKIA${"Z2W4ANJDYWUF3QRB"}`;
+    const canvas = createCanvas(900, 180);
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, 900, 180);
+    context.fillStyle = "#000000";
+    context.font = "26px monospace";
+    context.fillText("API key:", 30, 60);
+    context.fillText(key, 30, 120);
+    const screenshot = await canvas.encode("png");
+
+    const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
+    try {
+      const path = join(folder, "shot.png");
+      await writeFile(path, screenshot);
+      const redact = async (target: string) => {
+        const result = await client.callTool({
+          name: "mask_redact",
+          arguments: { path: target },
+        });
+        expect(result.isError).toBeUndefined();
+        expect(JSON.stringify(result)).not.toContain(key.slice(4));
+        const [content] = result.content;
+        return JSON.parse(content?.type === "text" ? content.text : "");
+      };
+
+      const summary = await redact(path);
+      expect(summary.output_path).toBe(join(folder, "shot-redacted.png"));
+      expect(summary.boxes).toMatchObject([{ category: "api-key" }]);
+      expect(await readFile(path)).toEqual(screenshot);
+      // Reading the copy again finds nothing left to cover.
+      expect(await redact(summary.output_path)).toMatchObject({ covered: 0 });
+    } finally {
+      await rm(folder, { recursive: true, force: true });
+    }
+    expect(stderr).toBe("");
+  }, 60_000);
 
   it("runs under a guard that does catch network use", () => {
     const attempt = spawnSync(
