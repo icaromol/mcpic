@@ -7,6 +7,7 @@ import { crc32, deflateSync } from "node:zlib";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { afterEach, describe, expect, it } from "vitest";
 import manifest from "../package.json" with { type: "json" };
 import { createServer } from "../src/create-server.ts";
@@ -45,8 +46,16 @@ function squarePng(): Buffer {
   ]);
 }
 
+// Grey level of every pixel.
+async function levels(path: string): Promise<number[]> {
+  const context = createCanvas(64, 64).getContext("2d");
+  context.drawImage(await loadImage(path), 0, 0);
+  const { data } = context.getImageData(0, 0, 64, 64);
+  return Array.from({ length: 64 * 64 }, (_, i) => data[i * 4] ?? -1);
+}
+
 describe("stdio server", () => {
-  it("traces a PNG, keeps existing files and never touches the network", async () => {
+  it("traces and blurs a PNG, keeps existing files and never touches the network", async () => {
     const transport = new StdioClientTransport({
       command: process.execPath,
       args: ["--import", guard, server],
@@ -65,6 +74,7 @@ describe("stdio server", () => {
     });
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
       "svgify_trace",
+      "blur_apply",
     ]);
 
     const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
@@ -87,6 +97,27 @@ describe("stdio server", () => {
 
       expect((await trace({ overwrite: true })).isError).toBeUndefined();
       expect(await readFile(output, "utf8")).toContain("<svg");
+
+      // The region straddles the top left corner of the black square.
+      const region = { x: 8, y: 8, width: 16, height: 16 };
+      const source = await levels(path);
+      for (const effect of ["gaussian", "pixelate"]) {
+        const blurred = join(folder, `${effect}.png`);
+        const result = await client.callTool({
+          name: "blur_apply",
+          arguments: { path, effect, output_path: blurred, ...region },
+        });
+        expect(result.isError).toBeUndefined();
+
+        const changed = (await levels(blurred)).flatMap((level, i) =>
+          level === source[i] ? [] : [{ x: i % 64, y: Math.floor(i / 64) }],
+        );
+        expect(changed.length).toBeGreaterThan(0);
+        expect(
+          changed.filter(({ x, y }) => x < 8 || x >= 24 || y < 8 || y >= 24),
+        ).toEqual([]);
+      }
+      expect(await readFile(path)).toEqual(squarePng());
     } finally {
       await rm(folder, { recursive: true, force: true });
     }

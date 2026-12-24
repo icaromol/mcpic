@@ -22,6 +22,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@mcpic/blur": "github:icaromol/mcpic-blur#7e0247c98e5b4b0c31887e90893a5919b6862e8e",
     "@mcpic/svgify": "github:icaromol/mcpic-svgify#ccfa5821f583f91a4610735772555bc95fc1f05a",
     "@modelcontextprotocol/server": "2.5.0"
   },
@@ -29,6 +30,7 @@
     "@biomejs/biome": "2.6.11",
     "@mcpic/config": "github:icaromol/mcpic-kit#1910e8a0695f56e4a6f92b61cc02f80a25252b85&path:/packages/config",
     "@modelcontextprotocol/client": "2.5.0",
+    "@napi-rs/canvas": "1.2.1",
     "@types/node": "26.6.12",
     "tsdown": "0.23.10",
     "typescript": "7.0.2",
