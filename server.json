@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.icaromol/mcpic",
+  "title": "mcpic",
+  "description": "Local image tools for AI agents: trace to SVG, blur or pixelate, redact secrets in screenshots.",
+  "repository": {
+    "url": "https://github.com/icaromol/mcpic",
+    "source": "github"
+  },
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcpic",
+      "version": "0.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "name": "mcpic",
   "version": "0.0.0",
+  "mcpName": "io.github.icaromol/mcpic",
   "private": true,
   "description": "Local MCP server for the mcpic image tools",
   "license": "AGPL-3.0-or-later",
@@ -19,7 +20,8 @@
   "scripts": {
     "build": "tsdown",
     "check": "biome check --error-on-warnings . && tsc --build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "node eval/run.ts"
   },
   "dependencies": {
     "@mcpic/blur": "github:icaromol/mcpic-blur#7e0247c98e5b4b0c31887e90893a5919b6862e8e",

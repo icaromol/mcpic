@@ -2,10 +2,68 @@
 
 Free, open source image editing MCP for AI agents.
 
-**Status:** planning. Nothing to install yet.
+One local MCP server for the mcpic tools. It runs on your machine over stdio and needs no API key.
 
-One local MCP server for the mcpic tools: vectorize to SVG, blur or pixelate, and hide secrets in screenshots. Runs on your machine, no API key.
+| Tool | What it does |
+| --- | --- |
+| `svgify_trace` | Traces a local image into an editable SVG |
+| `blur_apply` | Blurs or pixelates a region or the whole image. Not redaction: the content can sometimes be recovered |
+| `mask_redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
 
-See [docs/spec.md](docs/spec.md).
+Input and output are absolute local paths. No file is overwritten unless the call asks for it. Detection can miss things: look at a redacted image before sharing it.
+
+## Privacy
+
+This statement covers the open source code: this server and the engine packages it installs (`@mcpic/svgify`, `@mcpic/blur`, `@mcpic/mask`).
+
+- Free.
+- No cookies.
+- No analytics.
+- No telemetry.
+- Your image is processed on your machine. The server does not send it, or anything else, over the network. The OCR language data ships inside the package, so nothing is downloaded when a tool runs.
+
+What it does not cover:
+
+- **Your MCP host.** Whatever a tool returns goes to the host, which may send it to its model provider. `blur_apply` and `mask_redact` return paths, categories and numbers, never the image or the text they read. `svgify_trace` also returns the SVG itself when it is 20 KB or smaller; pass `include_svg: false` to keep it out of the reply.
+- **Installing.** Your package manager downloads the code from GitHub and the npm registry.
+- **The hosted website, mcpic.app.** It is a separate product with its own privacy policy.
+
+How this was checked (2026-12-24): the MCP code of the three pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
+
+## Run from source
+
+Not published on npm yet. It needs Node 26 or later and pnpm.
+
+```sh
+pnpm install
+pnpm build
+```
+
+Then point your MCP client at the built server:
+
+```json
+{
+  "mcpServers": {
+    "mcpic": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcpic/dist/server.mjs"]
+    }
+  }
+}
+```
+
+## Development
+
+```sh
+pnpm check   # lint and types
+pnpm test    # protocol tests
+pnpm eval    # quality evaluation, see docs/quality.md
+```
+
+## Docs
+
+- [Spec](docs/spec.md)
+- [Quality criterion and evaluation](docs/quality.md)
+- [Discovery and MCP registries](docs/registries.md)
 
 License: [AGPL-3.0-or-later](LICENSE).
