@@ -9,11 +9,7 @@ blockExoticSubdeps: true
 # pnpm 12 fails the install when a dependency has a build script nobody reviewed. List it here
 # with true (allow) or false (deny) after reading what the script does. Empty means none run.
 allowBuilds:
-  # prepare: tsdown, which builds dist-core/.
-  "@mcpic/mask@git+https://github.com/icaromol/mcpic-mask.git#b4e28ef34a9e1e9c7a9e125d9f8e37769790fe1c": true
-  # Comes with @mcpic/mask; its postinstall only prints a donation banner.
-  tesseract.js: false
-  # prepare: husky (no-op without .git) and tsdown, which builds dist-core/.
-  # prepare: husky (no-op without .git) and tsdown, which builds dist-core/.
+  # Comes with onnxruntime-web; its postinstall only checks versions.
+  protobufjs: false
 minimumReleaseAgeExclude:
   - "@mcpic/*"

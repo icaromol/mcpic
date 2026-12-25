@@ -1,9 +1,8 @@
 {
   "name": "mcpic",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "mcpName": "io.github.icaromol/mcpic",
-  "private": true,
-  "description": "Local MCP server for the mcpic image tools",
+  "description": "Free, open source image tools for AI agents over MCP: trace to SVG, blur or pixelate, redact secrets in screenshots. Runs locally.",
   "license": "AGPL-3.0-or-later",
   "repository": "github:icaromol/mcpic",
   "type": "module",
@@ -25,7 +24,7 @@
   },
   "dependencies": {
     "@mcpic/blur": "0.11.0",
-    "@mcpic/mask": "github:icaromol/mcpic-mask#b4e28ef34a9e1e9c7a9e125d9f8e37769790fe1c",
+    "@mcpic/mask": "0.10.0",
     "@mcpic/svgify": "1.5.0",
     "@modelcontextprotocol/server": "2.5.0"
   },
@@ -38,5 +37,20 @@
     "tsdown": "0.23.10",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/icaromol/mcpic#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "image",
+    "svg",
+    "blur",
+    "redact",
+    "privacy",
+    "ocr",
+    "agents"
+  ]
 }

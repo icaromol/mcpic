@@ -30,9 +30,23 @@ What it does not cover:
 
 How this was checked (2026-12-24): the MCP code of the three pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
 
+## Install
+
+Needs Node 26 or later. No build and no API key.
+
+```json
+{
+  "mcpServers": {
+    "mcpic": { "command": "npx", "args": ["-y", "mcpic"] }
+  }
+}
+```
+
+The first run downloads about 250 MB, most of it the OCR models and runtime.
+
 ## Run from source
 
-Not published on npm yet. It needs Node 26 or later and pnpm.
+It needs Node 26 or later and pnpm.
 
 ```sh
 pnpm install
