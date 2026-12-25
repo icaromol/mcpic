@@ -16,7 +16,7 @@ Nothing has been submitted anywhere. Each submission is the maintainer's decisio
 | --- | --- |
 | The registry [does not take private servers](https://modelcontextprotocol.io/registry/about): the install method must be public | this repository and the engine repositories are private |
 | The npm package must exist first, with `mcpName` in its `package.json` ([quickstart](https://modelcontextprotocol.io/registry/quickstart)) | `mcpic` is [not on npm](https://registry.npmjs.org/mcpic) (404); `package.json` has `"private": true` |
-| `npx mcpic` must be able to install the engines | they are git dependencies on private repositories |
+| `npx -y @mcpic/mcp` must install the engines | done in 0.1.0: every engine comes from the npm registry |
 
 [`server.json`](../server.json) is ready for the npm package, with the name `io.github.icaromol/mcpic`. GitHub sign-in [only grants](https://modelcontextprotocol.io/registry/authentication) `io.github.<user>/`; a name under `app.mcpic/` would need DNS verification of mcpic.app. Its `version` must follow `package.json` (a test checks this).
 
