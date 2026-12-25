@@ -32,7 +32,7 @@ How this was checked (2026-12-24): the MCP code of the three pinned engines only
 
 ## Install
 
-Needs Node 26 or later. No build and no API key.
+Needs Node 24 or later. No build and no API key.
 
 ```json
 {
@@ -42,7 +42,7 @@ Needs Node 26 or later. No build and no API key.
 }
 ```
 
-The first run downloads about 250 MB, most of it the OCR models and runtime.
+The install takes about 260 MB on disk, most of it the OCR models and runtime.
 
 ## Run from source
 
