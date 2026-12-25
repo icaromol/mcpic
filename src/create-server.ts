@@ -5,7 +5,7 @@ import { tools } from "./tools.ts";
 
 export function createServer(definitions: ToolDefinition[] = tools): McpServer {
   const server = new McpServer(
-    { name: manifest.name, version: manifest.version },
+    { name: "mcpic", version: manifest.version },
     { capabilities: { tools: {} } },
   );
   for (const { name, inputSchema, run, ...config } of definitions) {

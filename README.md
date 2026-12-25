@@ -37,7 +37,7 @@ Needs Node 26 or later. No build and no API key.
 ```json
 {
   "mcpServers": {
-    "mcpic": { "command": "npx", "args": ["-y", "mcpic"] }
+    "mcpic": { "command": "npx", "args": ["-y", "@mcpic/mcp"] }
   }
 }
 ```

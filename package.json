@@ -1,5 +1,5 @@
 {
-  "name": "mcpic",
+  "name": "@mcpic/mcp",
   "version": "0.1.0",
   "mcpName": "io.github.icaromol/mcpic",
   "description": "Free, open source image tools for AI agents over MCP: trace to SVG, blur or pixelate, redact secrets in screenshots. Runs locally.",
