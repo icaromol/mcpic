@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcpic": {
+      "command": "npx",
+      "args": ["-y", "@mcpic/mcp"]
+    }
+  }
+}
