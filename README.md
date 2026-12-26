@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/logo.png" alt="mcpic" width="360"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/icaromol/mcpic/main/brand/logo.png" alt="mcpic" width="360"></p>
 
 # mcpic
 
