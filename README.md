@@ -32,6 +32,12 @@ What it does not cover:
 
 How this was checked (2026-12-24): the MCP code of the three pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
 
+## Glama
+
+[![mcpic MCP server](https://glama.ai/mcp/servers/icaromol/mcpic/badges/score.svg)](https://glama.ai/mcp/servers/icaromol/mcpic)
+
+The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools and the quality score.
+
 ## Install
 
 Needs Node 24 or later. No build and no API key.
