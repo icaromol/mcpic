@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/logo.png" alt="mcpic" width="360"></p>
+
 # mcpic
 
 Free, open source image editing MCP for AI agents.
