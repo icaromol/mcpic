@@ -76,6 +76,7 @@ describe("stdio server", () => {
       "svgify_trace",
       "blur_apply",
       "mask_redact",
+      "logokit_export",
     ]);
 
     const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
@@ -170,6 +171,39 @@ describe("stdio server", () => {
       expect(await readFile(path)).toEqual(screenshot);
       // Reading the copy again finds nothing left to cover.
       expect(await redact(summary.output_path)).toMatchObject({ covered: 0 });
+    } finally {
+      await rm(folder, { recursive: true, force: true });
+    }
+    expect(stderr).toBe("");
+  }, 60_000);
+
+  it("builds a logo kit without touching the network", async () => {
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: ["--import", guard, server],
+      stderr: "pipe",
+    });
+    let stderr = "";
+    transport.stderr?.on("data", (chunk) => {
+      stderr += chunk;
+    });
+    await client.connect(transport);
+
+    const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
+    try {
+      const icon = join(folder, "mark.svg");
+      await writeFile(
+        icon,
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#0d62b8"/></svg>',
+      );
+      const result = await client.callTool({
+        name: "logokit_export",
+        arguments: { icon_path: icon, output_dir: folder },
+      });
+      expect(result.isError).toBeUndefined();
+      expect(
+        await readFile(join(folder, "mark", "favicon.ico")),
+      ).not.toHaveLength(0);
     } finally {
       await rm(folder, { recursive: true, force: true });
     }
