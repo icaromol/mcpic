@@ -170,8 +170,8 @@ importers:
         specifier: 0.11.1
         version: 0.11.1
       '@mcpic/logokit':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@mcpic/mask':
         specifier: 0.10.2
         version: 0.10.2(onnxruntime-web@1.31.1)
@@ -305,8 +305,8 @@ packages:
       tsdown: 0.23.10
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.1.0':
-    resolution: {integrity: sha512-xzo9HDcXS1T5q5HDqo0NemShdTbPTA2R5kgLPg4Rd9hv3HQW8QBkLFwvKdxzzDC9Kt8xoqZxatiMRJYrck9XSw==}
+  '@mcpic/logokit@0.1.1':
+    resolution: {integrity: sha512-NGBX7+WfBUSVxV9A6snD9O7b+Uol8Waptr7QJzVq4EDnmQSbse8Ctxx/xt958BqBHoU22hufNRlgfYBKPJAxpQ==}
     engines: {node: '>=24'}
 
   '@mcpic/mask@0.10.2':
@@ -1283,7 +1283,7 @@ snapshots:
       tsdown: 0.23.10(typescript@7.0.2)
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.1.0':
+  '@mcpic/logokit@0.1.1':
     dependencies:
       '@jsquash/webp': 1.5.0
       '@mcpic/svgify': 1.5.1
