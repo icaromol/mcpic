@@ -170,14 +170,14 @@ importers:
         specifier: 0.11.1
         version: 0.11.1
       '@mcpic/logokit':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.2.0
+        version: 0.2.0
       '@mcpic/mask':
         specifier: 0.10.2
         version: 0.10.2(onnxruntime-web@1.31.1)
       '@mcpic/svgify':
-        specifier: 1.5.1
-        version: 1.5.1
+        specifier: 1.6.0
+        version: 1.6.0
       '@modelcontextprotocol/server':
         specifier: 2.5.0
         version: 2.5.0
@@ -305,16 +305,16 @@ packages:
       tsdown: 0.23.10
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.1.1':
-    resolution: {integrity: sha512-NGBX7+WfBUSVxV9A6snD9O7b+Uol8Waptr7QJzVq4EDnmQSbse8Ctxx/xt958BqBHoU22hufNRlgfYBKPJAxpQ==}
+  '@mcpic/logokit@0.2.0':
+    resolution: {integrity: sha512-2jP9xNCfYdPPhV+tOQby7h/6BHaib8PbdFvfRQbzK5bZdakY5ziOdtBHyPN4CIdMMtqz+dNnXaM9lGDgfHLJLQ==}
     engines: {node: '>=24'}
 
   '@mcpic/mask@0.10.2':
     resolution: {integrity: sha512-p5YG2Cnst1ujTyBBbj6cpgI2EOSBaQpdWFbru00k7z/7nj0sPQumP+qaC/bXjYVK/F7wC18YlMfOHeEniMHHTA==}
     engines: {node: '>=24'}
 
-  '@mcpic/svgify@1.5.1':
-    resolution: {integrity: sha512-nCdzulOC05QLddQbp4ztDiBi3dn7Ni+KlkcaUev+W33hnhb3j56PPmK2PEzxtOOAZyi6pWTxc6B629T3OgdWqQ==}
+  '@mcpic/svgify@1.6.0':
+    resolution: {integrity: sha512-q8J82BjIffnE+9ai7T1PlXsBQdu0AxNoJHPTRCGHWj5P4BD7za89OdGfW7b5v4iNq5KrEZm0OK6pivYq3q1GGw==}
     engines: {node: '>=24'}
     peerDependencies:
       react: ^19.3.1
@@ -1283,10 +1283,10 @@ snapshots:
       tsdown: 0.23.10(typescript@7.0.2)
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.1.1':
+  '@mcpic/logokit@0.2.0':
     dependencies:
       '@jsquash/webp': 1.5.0
-      '@mcpic/svgify': 1.5.1
+      '@mcpic/svgify': 1.6.0
       '@resvg/resvg-wasm': 2.6.2
       fflate: 0.8.4
     transitivePeerDependencies:
@@ -1304,7 +1304,7 @@ snapshots:
       - onnxruntime-react-native
       - onnxruntime-web
 
-  '@mcpic/svgify@1.5.1': {}
+  '@mcpic/svgify@1.6.0': {}
 
   '@modelcontextprotocol/client@2.5.0':
     dependencies:
