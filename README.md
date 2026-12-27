@@ -1,10 +1,40 @@
 <p align="center"><img src="https://raw.githubusercontent.com/icaromol/mcpic/main/brand/logo.png" alt="mcpic" width="360"></p>
 
-# mcpic
+<h1 align="center">mcpic</h1>
 
-Free, open source image editing MCP for AI agents.
+<p align="center">Free, open source image editing MCP for AI agents.<br>Runs on your machine. No account, no API key.</p>
 
-One local MCP server for the mcpic tools. It runs on your machine over stdio and needs no API key.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@mcpic/mcp"><img src="https://img.shields.io/npm/v/%40mcpic%2Fmcp?color=0d62b8" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-0d62b8" alt="license AGPL-3.0"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/node-%E2%89%A524-0d62b8" alt="Node 24 or later"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.icaromol/mcpic"><img src="https://img.shields.io/badge/MCP_Registry-published-0d62b8" alt="Official MCP Registry"></a>
+  <a href="https://mcpservers.org/servers/icaromol/mcpic"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
+</p>
+
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/icaromol/mcpic"><img src="https://glama.ai/mcp/servers/icaromol/mcpic/badges/score.svg" alt="mcpic MCP server on Glama"></a>
+</p>
+
+<p align="center"><a href="#install">Install</a> · <a href="#tools">Tools</a> · <a href="#privacy">Privacy</a> · <a href="#development">Development</a></p>
+
+## Install
+
+Needs Node 24 or later. No build and no API key.
+
+```json
+{
+  "mcpServers": {
+    "mcpic": { "command": "npx", "args": ["-y", "@mcpic/mcp"] }
+  }
+}
+```
+
+The install takes about 260 MB on disk, most of it the OCR models and runtime.
+
+The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools and the quality score.
+
+## Tools
 
 | Tool | What it does |
 | --- | --- |
@@ -13,6 +43,19 @@ One local MCP server for the mcpic tools. It runs on your machine over stdio and
 | `mask_redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
 
 Input and output are absolute local paths. No file is overwritten unless the call asks for it. Detection can miss things: look at a redacted image before sharing it.
+
+
+### Redact secrets in a screenshot
+
+![A fake .env file before and after mask_redact](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/mask.png)
+
+### Trace an image to SVG
+
+![A made-up logo as PNG and as SVG, zoomed](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/svgify.png)
+
+### Blur or pixelate
+
+![A made-up badge before and after blur_apply](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/blur.png)
 
 ## Privacy
 
@@ -31,26 +74,6 @@ What it does not cover:
 - **The hosted website, mcpic.app.** It is a separate product with its own privacy policy.
 
 How this was checked (2026-12-24): the MCP code of the three pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
-
-## Glama
-
-[![mcpic MCP server](https://glama.ai/mcp/servers/icaromol/mcpic/badges/score.svg)](https://glama.ai/mcp/servers/icaromol/mcpic)
-
-The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools and the quality score.
-
-## Install
-
-Needs Node 24 or later. No build and no API key.
-
-```json
-{
-  "mcpServers": {
-    "mcpic": { "command": "npx", "args": ["-y", "@mcpic/mcp"] }
-  }
-}
-```
-
-The install takes about 260 MB on disk, most of it the OCR models and runtime.
 
 ## Run from source
 
