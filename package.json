@@ -24,10 +24,10 @@
   },
   "dependencies": {
     "@mcpic/blur": "0.11.1",
+    "@mcpic/logokit": "0.1.1",
     "@mcpic/mask": "0.10.2",
     "@mcpic/svgify": "1.5.1",
-    "@modelcontextprotocol/server": "2.5.0",
-    "@mcpic/logokit": "0.1.0"
+    "@modelcontextprotocol/server": "2.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
