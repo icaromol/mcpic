@@ -170,8 +170,8 @@ importers:
         specifier: 0.11.1
         version: 0.11.1
       '@mcpic/mask':
-        specifier: 0.10.1
-        version: 0.10.1(onnxruntime-web@1.31.1)
+        specifier: 0.10.2
+        version: 0.10.2(onnxruntime-web@1.31.1)
       '@mcpic/svgify':
         specifier: 1.5.1
         version: 1.5.1
@@ -299,8 +299,8 @@ packages:
       tsdown: 0.23.10
       typescript: 7.0.2
 
-  '@mcpic/mask@0.10.1':
-    resolution: {integrity: sha512-p4V5qBqygh0c85daQrDHPHAggIocULzWgNA8DybDnQGJyqLtHrNXOtI9Q39Ovbjn7B6wAJgNPzzDQ/2u1dQOfQ==}
+  '@mcpic/mask@0.10.2':
+    resolution: {integrity: sha512-p5YG2Cnst1ujTyBBbj6cpgI2EOSBaQpdWFbru00k7z/7nj0sPQumP+qaC/bXjYVK/F7wC18YlMfOHeEniMHHTA==}
     engines: {node: '>=24'}
 
   '@mcpic/svgify@1.5.1':
@@ -1259,7 +1259,7 @@ snapshots:
       tsdown: 0.23.10(typescript@7.0.2)
       typescript: 7.0.2
 
-  '@mcpic/mask@0.10.1(onnxruntime-web@1.31.1)':
+  '@mcpic/mask@0.10.2(onnxruntime-web@1.31.1)':
     dependencies:
       '@napi-rs/canvas': 1.2.1
       onnxruntime-node: onnxruntime-web@1.31.1
