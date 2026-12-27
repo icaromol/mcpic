@@ -16,7 +16,7 @@
   <a href="https://glama.ai/mcp/servers/icaromol/mcpic"><img src="https://glama.ai/mcp/servers/icaromol/mcpic/badges/score.svg" alt="mcpic MCP server on Glama"></a>
 </p>
 
-<p align="center"><a href="#install">Install</a> · <a href="#tools">Tools</a> · <a href="#privacy">Privacy</a> · <a href="#development">Development</a></p>
+<p align="center"><a href="https://mcpic.app">Website</a> · <a href="#install">Install</a> · <a href="#tools">Tools</a> · <a href="#privacy">Privacy</a> · <a href="#development">Development</a></p>
 
 ## Install
 
