@@ -41,6 +41,7 @@ The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools
 | `svgify_trace` | Traces a local image into an editable SVG |
 | `blur_apply` | Blurs or pixelates a region or the whole image. Not redaction: the content can sometimes be recovered |
 | `mask_redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
+| `logokit_export` | Builds a logo kit (SVG, PNG, WebP, PDF, favicon, app icons) from an icon and a wordmark. PNG and JPEG input is experimental and can take minutes |
 
 Input and output are absolute local paths. No file is overwritten unless the call asks for it. Detection can miss things: look at a redacted image before sharing it.
 
@@ -53,13 +54,17 @@ Input and output are absolute local paths. No file is overwritten unless the cal
 
 ![A made-up logo as PNG and as SVG, zoomed](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/svgify.png)
 
+### Build a logo kit
+
+![Kit of the mcpic logo: three layouts in five colour schemes](https://raw.githubusercontent.com/icaromol/mcpic-logokit/main/docs/images/kit.png)
+
 ### Blur or pixelate
 
 ![A made-up badge before and after blur_apply](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/blur.png)
 
 ## Privacy
 
-This statement covers the open source code: this server and the engine packages it installs (`@mcpic/svgify`, `@mcpic/blur`, `@mcpic/mask`).
+This statement covers the open source code: this server and the engine packages it installs (`@mcpic/svgify`, `@mcpic/blur`, `@mcpic/mask`, `@mcpic/logokit`).
 
 - Free.
 - No cookies.
@@ -73,7 +78,7 @@ What it does not cover:
 - **Installing.** Your package manager downloads the code from GitHub and the npm registry.
 - **The hosted website, mcpic.app.** It is a separate product with its own privacy policy.
 
-How this was checked (2026-12-24): the MCP code of the three pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
+How this was checked (2026-12-27): the MCP code of the four pinned engines only reads and writes local files. The tests and the evaluation run the server with [a guard](test/no-network.mjs) that fails on any socket, DNS lookup or `fetch` from JavaScript, the OCR worker included, and the evaluation also passes with the network switched off (`unshare -rn`). The guard does not see inside native or WebAssembly code. The MCP SDK depends on the OpenTelemetry API; mcpic installs no OpenTelemetry SDK or exporter, so nothing is recorded or sent.
 
 ## Run from source
 
