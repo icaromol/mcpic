@@ -167,14 +167,14 @@ importers:
   .:
     dependencies:
       '@mcpic/blur':
-        specifier: 0.11.1
-        version: 0.11.1
+        specifier: 0.12.0
+        version: 0.12.0(@jsquash/webp@1.5.0)
       '@mcpic/logokit':
         specifier: 0.3.0
         version: 0.3.0
       '@mcpic/mask':
-        specifier: 0.10.2
-        version: 0.10.2(onnxruntime-web@1.31.1)
+        specifier: 0.11.0
+        version: 0.11.0(onnxruntime-web@1.31.1)
       '@mcpic/svgify':
         specifier: 1.6.0
         version: 1.6.0
@@ -291,9 +291,26 @@ packages:
   '@jsquash/webp@1.5.0':
     resolution: {integrity: sha512-KggLoj2MnRSfIqTeKe1EmbljTX2vuV7mh79k89PCL1pyqiDULcPM1L47twxXt0hkb68F70bXiL31MxsuoZtKFw==}
 
-  '@mcpic/blur@0.11.1':
-    resolution: {integrity: sha512-ckcWAgTU6s8sCUr4LEr1rrZGsN3lntU8zAWl0BiuBrNmbDur9rCsL0H2pZXoyE1OMyfH1H9yBJfi4xaztYnK+A==}
+  '@mcpic/blur@0.12.0':
+    resolution: {integrity: sha512-p1+XJFqr19bY8r++h5cUpJdMDA+nDt8rTsgt9u+G6VYZi5oyUOD+E5qR7zTqyRuuuT4kXLAAQnZDP8WE0FwhoQ==}
     engines: {node: '>=24'}
+    peerDependencies:
+      '@jsquash/webp': ^1.5.0
+      pixi-filters: ^6.1.5
+      pixi.js: ^8.23.0
+      react: ^19.0.0
+      react-dom: ^19.0.0
+    peerDependenciesMeta:
+      '@jsquash/webp':
+        optional: true
+      pixi-filters:
+        optional: true
+      pixi.js:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@mcpic/config@https://codeload.github.com/icaromol/mcpic-kit/tar.gz/1910e8a0695f56e4a6f92b61cc02f80a25252b85#path:/packages/config':
     resolution: {gitHosted: true, integrity: sha512-0MJZw6q+RFjILHU2ymZbKMp5YQ4tEgLxs5f28cj2kRquOkMgX7uF7gSnCvl3wVEoZLHAlWno5p8P04h7vE5k+A==, path: /packages/config, tarball: https://codeload.github.com/icaromol/mcpic-kit/tar.gz/1910e8a0695f56e4a6f92b61cc02f80a25252b85}
@@ -309,9 +326,17 @@ packages:
     resolution: {integrity: sha512-5CM8aZ+MWoJby8HqUlMjtugDixQkdnHHB0CSSL3CWCNowT1G/f0GWbwfyhBR0qDw7U2zW8Ghcpv7rApoXLpOVQ==}
     engines: {node: '>=24'}
 
-  '@mcpic/mask@0.10.2':
-    resolution: {integrity: sha512-p5YG2Cnst1ujTyBBbj6cpgI2EOSBaQpdWFbru00k7z/7nj0sPQumP+qaC/bXjYVK/F7wC18YlMfOHeEniMHHTA==}
+  '@mcpic/mask@0.11.0':
+    resolution: {integrity: sha512-aWDYGymVcXsrxvwEiTwqc+f1PuEaA4LzWGFjR3qC02dAVsZqb4JyB9MCGYAfBFnXwWm/oJuBbG44eEHVeYilUQ==}
     engines: {node: '>=24'}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@mcpic/svgify@1.6.0':
     resolution: {integrity: sha512-q8J82BjIffnE+9ai7T1PlXsBQdu0AxNoJHPTRCGHWj5P4BD7za89OdGfW7b5v4iNq5KrEZm0OK6pivYq3q1GGw==}
@@ -1272,9 +1297,11 @@ snapshots:
     dependencies:
       wasm-feature-detect: 1.10.1
 
-  '@mcpic/blur@0.11.1':
+  '@mcpic/blur@0.12.0(@jsquash/webp@1.5.0)':
     dependencies:
       '@napi-rs/canvas': 1.2.1
+    optionalDependencies:
+      '@jsquash/webp': 1.5.0
 
   '@mcpic/config@https://codeload.github.com/icaromol/mcpic-kit/tar.gz/1910e8a0695f56e4a6f92b61cc02f80a25252b85#path:/packages/config(@biomejs/biome@2.6.11)(@playwright/test@1.66.0)(tsdown@0.23.10(typescript@7.0.2))(typescript@7.0.2)':
     dependencies:
@@ -1292,7 +1319,7 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@mcpic/mask@0.10.2(onnxruntime-web@1.31.1)':
+  '@mcpic/mask@0.11.0(onnxruntime-web@1.31.1)':
     dependencies:
       '@napi-rs/canvas': 1.2.1
       onnxruntime-node: onnxruntime-web@1.31.1
