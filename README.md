@@ -41,7 +41,7 @@ The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools
 | `svgify_trace` | Traces a local image into an editable SVG |
 | `blur_apply` | Blurs or pixelates a region or the whole image. Not redaction: the content can sometimes be recovered |
 | `mask_redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
-| `logokit_export` | Builds a logo kit (SVG, PNG, WebP, PDF, favicon, app icons) from an icon and a wordmark. PNG and JPEG input is experimental |
+| `logokit_export` | Builds a logo kit (SVG, PNG, WebP, PDF, favicon, app icons) from an icon and a wordmark. Labels get black and white versions with and without the label. PNG and JPEG input is experimental |
 
 Input and output are absolute local paths. No file is overwritten unless the call asks for it. Detection can miss things: look at a redacted image before sharing it.
 
