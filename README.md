@@ -16,7 +16,7 @@
   <a href="https://glama.ai/mcp/servers/icaromol/mcpic"><img src="https://glama.ai/mcp/servers/icaromol/mcpic/badges/score.svg" alt="mcpic MCP server on Glama"></a>
 </p>
 
-<p align="center"><a href="https://mcpic.app">Website</a> · <a href="#install">Install</a> · <a href="#tools">Tools</a> · <a href="#privacy">Privacy</a> · <a href="#development">Development</a></p>
+<p align="center"><a href="https://mcpic.app">Website</a> · <a href="#install">Install</a> · <a href="#tools">Tools</a> · <a href="#coming-next">Coming next</a> · <a href="#privacy">Privacy</a> · <a href="#development">Development</a></p>
 
 ## Install
 
@@ -61,6 +61,24 @@ Input and output are absolute local paths. No file is overwritten unless the cal
 ### Blur or pixelate
 
 ![A made-up badge before and after blur_apply](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/blur.png)
+
+## Coming next
+
+Not published yet. The tools above work today under the names in the table.
+
+The next release renames the tools to one word each:
+
+- `vectorize` (today `svgify_trace`)
+- `blur` (today `blur_apply`)
+- `redact` (today `mask_redact`)
+- `logokit` (today `logokit_export`)
+
+New tools are planned:
+
+- `fit`: crop and resize
+- `convert`: PNG, JPEG, WebP, AVIF
+- `compress`: to a target size or quality
+- `upscale`: only if it passes testing on quality, size and model license
 
 ## Privacy
 
