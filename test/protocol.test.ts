@@ -73,10 +73,10 @@ describe("stdio server", () => {
       version: manifest.version,
     });
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
-      "svgify_trace",
-      "blur_apply",
-      "mask_redact",
-      "logokit_export",
+      "vectorize",
+      "blur",
+      "redact",
+      "logokit",
     ]);
 
     const folder = await mkdtemp(join(tmpdir(), "mcpic-"));
@@ -86,7 +86,7 @@ describe("stdio server", () => {
       await writeFile(path, squarePng());
       const trace = (args: Record<string, unknown> = {}) =>
         client.callTool({
-          name: "svgify_trace",
+          name: "vectorize",
           arguments: { path, ...args },
         });
 
@@ -106,7 +106,7 @@ describe("stdio server", () => {
       for (const effect of ["gaussian", "pixelate"]) {
         const blurred = join(folder, `${effect}.png`);
         const result = await client.callTool({
-          name: "blur_apply",
+          name: "blur",
           arguments: { path, effect, output_path: blurred, ...region },
         });
         expect(result.isError).toBeUndefined();
@@ -156,7 +156,7 @@ describe("stdio server", () => {
       await writeFile(path, screenshot);
       const redact = async (target: string) => {
         const result = await client.callTool({
-          name: "mask_redact",
+          name: "redact",
           arguments: { path: target },
         });
         expect(result.isError).toBeUndefined();
@@ -197,7 +197,7 @@ describe("stdio server", () => {
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#0d62b8"/></svg>',
       );
       const result = await client.callTool({
-        name: "logokit_export",
+        name: "logokit",
         arguments: { icon_path: icon, output_dir: folder },
       });
       expect(result.isError).toBeUndefined();

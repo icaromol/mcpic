@@ -23,8 +23,8 @@
 | --- | --- | --- |
 | Task success | every run of every task | 45 of 45 |
 | Network use and server errors on stderr | none | none |
-| Median time of `svgify_trace` and `blur_apply` | 1000 ms | slowest task: 52 to 75 ms across runs |
-| Median time of `mask_redact` | 3000 ms | slowest task: 243 to 322 ms across runs |
+| Median time of `vectorize` and `blur` | 1000 ms | slowest task: 52 to 75 ms across runs |
+| Median time of `redact` | 3000 ms | slowest task: 243 to 322 ms across runs |
 | Largest reply (cost per call: it goes into the model's context) | 4096 bytes | 340 bytes |
 | Tool list (cost per session: names, descriptions, schemas) | 8192 bytes | 4764 bytes |
 
