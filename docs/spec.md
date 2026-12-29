@@ -12,19 +12,14 @@
 
 | Tool | Engine | What it does |
 | --- | --- | --- |
-| `svgify_trace` | `@mcpic/svgify` | Traces a local image into an editable SVG |
-| `blur_apply` | `@mcpic/blur` | Blurs or pixelates a region or the whole image |
-| `mask_redact` | `@mcpic/mask` | Reads a screenshot with OCR and covers secrets and personal data |
-| `logokit_export` | `@mcpic/logokit` | Builds a logo kit from an icon and a wordmark |
+| `vectorize` | `@mcpic/svgify` | Traces a local image into an editable SVG |
+| `blur` | `@mcpic/blur` | Blurs or pixelates a region or the whole image |
+| `redact` | `@mcpic/mask` | Reads a screenshot with OCR and covers secrets and personal data |
+| `logokit` | `@mcpic/logokit` | Builds a logo kit from an icon and a wordmark |
 
 ## Coming next
 
-Not published yet. The next release renames the tools to one word each:
-
-- `vectorize` (today `svgify_trace`)
-- `blur` (today `blur_apply`)
-- `redact` (today `mask_redact`)
-- `logokit` (today `logokit_export`)
+Not published yet.
 
 New tools are planned:
 

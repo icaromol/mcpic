@@ -12,7 +12,7 @@ import { createCanvas, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 
 // The limits of docs/quality.md. Change both together.
 const LIMITS = {
-  medianMs: { svgify_trace: 1000, blur_apply: 1000, mask_redact: 3000 },
+  medianMs: { vectorize: 1000, blur: 1000, redact: 3000 },
   replyBytes: 4096,
   toolListBytes: 8192,
 };
@@ -83,7 +83,7 @@ const screenshot = async (folder: string, lines: string[]) => {
 
 const trace: Task = {
   id: "trace-shape",
-  tool: "svgify_trace",
+  tool: "vectorize",
   setup: async (folder) => ({ ...(await shape(folder)), include_svg: false }),
   check: async (reply, args, folder) => {
     assert(!reply.isError, reply.text);
@@ -100,7 +100,7 @@ const trace: Task = {
 
 const keepsFile: Task = {
   id: "trace-keeps-existing-file",
-  tool: "svgify_trace",
+  tool: "vectorize",
   setup: async (folder) => {
     await writeFile(join(folder, "shape.svg"), "mine");
     return shape(folder);
@@ -118,7 +118,7 @@ const keepsFile: Task = {
 
 const relativePath: Task = {
   id: "trace-relative-path",
-  tool: "svgify_trace",
+  tool: "vectorize",
   setup: async () => ({ path: "shape.png" }),
   check: async (reply) => {
     assert(reply.isError, "the call should have been refused");
@@ -129,7 +129,7 @@ const relativePath: Task = {
 const region = { x: 32, y: 32, width: 64, height: 64 };
 const blur = (effect: string): Task => ({
   id: `blur-region-${effect}`,
-  tool: "blur_apply",
+  tool: "blur",
   setup: async (folder) => ({ ...(await stripes(folder)), effect, ...region }),
   check: async (reply, args, folder) => {
     assert(!reply.isError, reply.text);
@@ -151,7 +151,7 @@ const blur = (effect: string): Task => ({
 
 const redact = (id: string, secret: string, category: string): Task => ({
   id,
-  tool: "mask_redact",
+  tool: "redact",
   setup: (folder) => screenshot(folder, ["Settings", secret]),
   check: async (reply, _args, folder) => {
     assert(!reply.isError, reply.text);
@@ -176,7 +176,7 @@ const redact = (id: string, secret: string, category: string): Task => ({
 
 const clean: Task = {
   id: "redact-nothing-to-hide",
-  tool: "mask_redact",
+  tool: "redact",
   setup: (folder) => screenshot(folder, ["Settings", "Dark theme: on"]),
   check: async (reply, _args, folder) => {
     assert(!reply.isError, reply.text);

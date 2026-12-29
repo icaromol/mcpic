@@ -38,17 +38,17 @@ The [Glama listing](https://glama.ai/mcp/servers/icaromol/mcpic) shows the tools
 
 | Tool | What it does |
 | --- | --- |
-| `svgify_trace` | Traces a local image into an editable SVG |
-| `blur_apply` | Blurs or pixelates a region or the whole image. Not redaction: the content can sometimes be recovered |
-| `mask_redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
-| `logokit_export` | Builds a logo kit (SVG, PNG, WebP, PDF, favicon, app icons) from an icon and a wordmark. Labels get black and white versions with and without the label. PNG and JPEG input is experimental |
+| `vectorize` | Traces a local image into an editable SVG |
+| `blur` | Blurs or pixelates a region or the whole image. Not redaction: the content can sometimes be recovered |
+| `redact` | Reads a screenshot with OCR (English and Portuguese), covers passwords, API keys, tokens and personal data |
+| `logokit` | Builds a logo kit (SVG, PNG, WebP, PDF, favicon, app icons) from an icon and a wordmark. Labels get black and white versions with and without the label. PNG and JPEG input is experimental |
 
 Input and output are absolute local paths. No file is overwritten unless the call asks for it. Detection can miss things: look at a redacted image before sharing it.
 
 
 ### Redact secrets in a screenshot
 
-![A fake .env file before and after mask_redact](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/mask.png)
+![A fake .env file before and after redact](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/mask.png)
 
 ### Trace an image to SVG
 
@@ -60,18 +60,11 @@ Input and output are absolute local paths. No file is overwritten unless the cal
 
 ### Blur or pixelate
 
-![A made-up badge before and after blur_apply](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/blur.png)
+![A made-up badge before and after blur](https://raw.githubusercontent.com/icaromol/mcpic/main/docs/images/blur.png)
 
 ## Coming next
 
-Not published yet. The tools above work today under the names in the table.
-
-The next release renames the tools to one word each:
-
-- `vectorize` (today `svgify_trace`)
-- `blur` (today `blur_apply`)
-- `redact` (today `mask_redact`)
-- `logokit` (today `logokit_export`)
+Not published yet.
 
 New tools are planned:
 
@@ -92,7 +85,7 @@ This statement covers the open source code: this server and the engine packages 
 
 What it does not cover:
 
-- **Your MCP host.** Whatever a tool returns goes to the host, which may send it to its model provider. `blur_apply` and `mask_redact` return paths, categories and numbers, never the image or the text they read. `svgify_trace` also returns the SVG itself when it is 20 KB or smaller; pass `include_svg: false` to keep it out of the reply.
+- **Your MCP host.** Whatever a tool returns goes to the host, which may send it to its model provider. `blur` and `redact` return paths, categories and numbers, never the image or the text they read. `vectorize` also returns the SVG itself when it is 20 KB or smaller; pass `include_svg: false` to keep it out of the reply.
 - **Installing.** Your package manager downloads the code from GitHub and the npm registry.
 - **The hosted website, mcpic.app.** It is a separate product with its own privacy policy.
 
