@@ -4,7 +4,10 @@
   "mcpName": "io.github.icaromol/mcpic",
   "description": "Free, open source image tools for AI agents over MCP: trace to SVG, blur or pixelate, redact secrets in screenshots, build a logo kit. Runs locally.",
   "license": "AGPL-3.0-or-later",
-  "repository": "github:icaromol/mcpic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/icaromol/mcpic.git"
+  },
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "engines": {
@@ -20,7 +23,8 @@
     "build": "tsdown",
     "check": "biome check --error-on-warnings . && tsc --build",
     "test": "vitest run",
-    "eval": "node eval/run.ts"
+    "eval": "node eval/run.ts",
+    "ci:extra": "node eval/run.ts dist/server.mjs && pnpm audit --audit-level=high"
   },
   "dependencies": {
     "@mcpic/blur": "0.13.0",

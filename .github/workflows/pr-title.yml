@@ -1,0 +1,18 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # The job id is part of the check name: "pr-title / Conventional Commits title".
+  pr-title:
+    permissions:
+      pull-requests: read
+    uses: icaromol/mcpic-kit/.github/workflows/reusable-pr-title.yml@a9199de7fc9fefa27ef4f64821fa219fafc0dc62

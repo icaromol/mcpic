@@ -4,7 +4,7 @@
 
 ## Method
 
-`eval/run.ts` starts the server, talks to it over stdio with the official MCP client, and runs each task 5 times (`--runs N` to change) on images it generates and deletes. No user image is read, nothing is recorded and nothing is sent. The server runs under the no-network guard. To evaluate the built server: `pnpm build && pnpm eval dist/server.mjs`.
+`eval/run.ts` starts the server, talks to it over stdio with the official MCP client, and runs each task 5 times (`--runs N` to change) on images it generates and deletes. No user image is read, nothing is recorded and nothing is sent. The server runs under the no-network guard. To evaluate the built server: `pnpm build && pnpm eval dist/server.mjs`. CI does that in `pnpm ci:extra`, so a limit that is not met blocks the release.
 
 ## Tasks
 

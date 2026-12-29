@@ -119,7 +119,10 @@ Then point your MCP client at the built server:
 pnpm check   # lint and types
 pnpm test    # protocol tests
 pnpm eval    # quality evaluation, see docs/quality.md
+pnpm ci:extra  # after pnpm build: evaluation of the built server and dependency audit
 ```
+
+Releases are automatic: merging a `feat:` or `fix:` pull request into `main` publishes to npm and the MCP Registry, see [the release flow](https://github.com/icaromol/mcpic-kit/blob/main/docs/release.md).
 
 ## Docs
 
