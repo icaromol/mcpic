@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The job id is part of the check name: "ci / Verify".
+  ci:
+    permissions:
+      contents: read
+    uses: icaromol/mcpic-kit/.github/workflows/reusable-verify.yml@a9199de7fc9fefa27ef4f64821fa219fafc0dc62
+    with:
+      e2e: false
