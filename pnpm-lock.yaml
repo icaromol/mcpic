@@ -170,11 +170,11 @@ importers:
         specifier: 0.13.0
         version: 0.13.0(@jsquash/webp@1.5.0)
       '@mcpic/logokit':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.4.1
+        version: 0.4.1
       '@mcpic/mask':
-        specifier: 0.12.0
-        version: 0.12.0(onnxruntime-web@1.31.1)
+        specifier: 0.12.1
+        version: 0.12.1(onnxruntime-web@1.31.1)
       '@mcpic/svgify':
         specifier: 2.0.0
         version: 2.0.0
@@ -322,12 +322,12 @@ packages:
       tsdown: 0.23.10
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.4.0':
-    resolution: {integrity: sha512-BXbjNP75/f6rYgzxEwKayIZwA7zoq2vlGjtdEFhF3BblFhgnYMjzQxUrMIxkpGpwWr/sYeWcVFHf3RG6q9iT1g==}
+  '@mcpic/logokit@0.4.1':
+    resolution: {integrity: sha512-+nVWOR03VI4OZ2h8Khvdv75q1H7+c8JjsldQE7Lw0y/e3KgwaAQZM+ZL4fkWhZyY4MLhG7kjKddpFlTxGQe38Q==}
     engines: {node: '>=24'}
 
-  '@mcpic/mask@0.12.0':
-    resolution: {integrity: sha512-qrSihUrnht/3Z29KEreIKLBY9eNmRSMvBdkdS6zdctOFCkhSA60WVaIMiaQzrzub3d0ZVFvsL5WJjD0R+McRDA==}
+  '@mcpic/mask@0.12.1':
+    resolution: {integrity: sha512-N38MsHHnx99uh47fYOfvBw66HQSG1CyPkI4ZiZl2daf8u3asLyAdtw5Mbmk8VDuMi2W2nhrMNtYoq+1+YgtVVQ==}
     engines: {node: '>=24'}
     peerDependencies:
       react: ^19.0.0
@@ -1319,7 +1319,7 @@ snapshots:
       tsdown: 0.23.10(typescript@7.0.2)
       typescript: 7.0.2
 
-  '@mcpic/logokit@0.4.0':
+  '@mcpic/logokit@0.4.1':
     dependencies:
       '@jsquash/webp': 1.5.0
       '@mcpic/svgify': 1.6.0
@@ -1328,7 +1328,7 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@mcpic/mask@0.12.0(onnxruntime-web@1.31.1)':
+  '@mcpic/mask@0.12.1(onnxruntime-web@1.31.1)':
     dependencies:
       '@napi-rs/canvas': 1.2.1
       onnxruntime-node: onnxruntime-web@1.31.1
